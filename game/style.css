@@ -1,0 +1,22 @@
+/* Lantern Tide shell: the canvas is the game; DOM carries HUD and panels. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1a24; font-family: Georgia, 'Times New Roman', serif; }
+#wrap { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(120% 100% at 50% 0%, #17303f 0%, #0d1a24 70%); }
+#game { width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); display: block; box-shadow: 0 24px 80px rgba(0,0,0,.55); border-radius: 6px; cursor: crosshair; }
+#hud { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: min(1240px, 96vw); display: flex; justify-content: space-between; gap: 12px; pointer-events: none; color: #f3e9d2; }
+.hud-card { background: rgba(13, 30, 40, .78); border: 1px solid rgba(232, 196, 132, .45); border-radius: 10px; padding: 8px 14px; font-size: 15px; line-height: 1.35; backdrop-filter: blur(3px); }
+.hud-card b { color: #ffd98a; font-size: 18px; }
+.hud-card .small { color: #b9cdd4; font-size: 12.5px; }
+#panel { position: absolute; right: 3vw; top: 92px; width: 380px; max-height: calc(100vh - 130px); overflow: auto; background: rgba(16, 34, 45, .94); color: #f3e9d2; border: 1px solid rgba(232, 196, 132, .6); border-radius: 14px; padding: 18px 20px; box-shadow: 0 18px 60px rgba(0,0,0,.5); }
+#panel h2 { margin: 0 0 4px; font-size: 24px; color: #ffd98a; letter-spacing: .02em; }
+#panel h3 { margin: 16px 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: .12em; color: #9fc3cf; }
+#panel p { margin: 4px 0 10px; color: #cfdde2; font-size: 14.5px; line-height: 1.45; }
+#panel table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#panel td, #panel th { padding: 5px 4px; border-bottom: 1px solid rgba(255,255,255,.09); text-align: left; }
+#panel td:last-child, #panel th:last-child { text-align: right; color: #ffd98a; }
+#panel button { font: inherit; font-size: 14px; background: #274b5c; color: #f3e9d2; border: 1px solid rgba(232,196,132,.55); border-radius: 8px; padding: 6px 12px; margin: 3px 4px 3px 0; cursor: pointer; }
+#panel button:hover:not(:disabled) { background: #35657c; }
+#panel button:disabled { opacity: .45; cursor: default; }
+#panel button.on { background: #8a5a24; border-color: #ffd98a; }
+#panel .total { font-size: 18px; color: #ffd98a; margin-top: 12px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
